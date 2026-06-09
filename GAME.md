@@ -6,22 +6,40 @@ Run the game with Python 3.8+ from the repository root:
 python main.py
 ```
 
-Basic commands:
+You can also use the package entry point after installing the project:
 
-- `look` — describe the current location
-- `go <direction>` — move (e.g. `go north`)
-- `take <item>` — pick up an item
-- `inventory` or `inv` — list carried items
-- `save [file]` / `load [file]` — save or load game state
-- `help` — show commands
-- `quit` — exit the game
+```bash
+python -m src.cli
+```
 
-Files added:
+Core commands:
 
-- `src/game.py` — game engine
-- `src/world.py` — example world data
-- `src/player.py` — player state
-- `src/cli.py` — CLI entrypoint
-- `main.py` — top-level runner
+- `look` / `l`
+- `go <direction>`
+- `take <item>`
+- `drop <item>`
+- `use <item>`
+- `talk <person>`
+- `examine <thing>`
+- `inventory` / `inv`
+- `map`
+- `save [file]`
+- `load [file]`
+- `help`
+- `quit`
 
-Enjoy expanding the world, adding puzzles, and building a richer adventure!
+Features in this version:
+
+- NPC interaction and dialogue
+- Item puzzles that reveal new paths
+- Hidden grove unlocked by lantern light
+- Chest that opens when used with the sword
+- Save/load game state with world persistence
+
+Recommended next expansion ideas:
+
+- Add more rooms and connected areas
+- Create additional NPCs with quests
+- Build a proper parser for longer commands
+- Add a scoring or experience system
+- Create a web or GUI front-end
