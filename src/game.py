@@ -22,6 +22,9 @@ class Game:
             "lantern_lit": False,
             "chest_open": False,
             "mushroom_revealed": False,
+            "coal_from_miner": False,
+            "pickaxe_obtained": False,
+            "scholar_has_gem": False,
         }
 
     def start(self):
@@ -238,6 +241,45 @@ class Game:
                 self.player.inventory.remove("mushroom")
                 self.player.inventory.append("lantern")
                 print("The old woman takes the mushroom and hands you a lantern.")
+                return
+            print(npc.dialogue.get("default", npc.description))
+            return
+
+        if npc.id == "blacksmith":
+            if "coal" in self.player.inventory and not self.state["pickaxe_obtained"]:
+                self.player.inventory.remove("coal")
+                self.player.inventory.append("pickaxe")
+                self.state["pickaxe_obtained"] = True
+                print("The blacksmith takes the coal and works the forge furiously.")
+                print("After several minutes, he hands you a sturdy pickaxe.")
+                return
+            print(npc.dialogue.get("default", npc.description))
+            return
+
+        if npc.id == "miner":
+            if "pickaxe" in self.player.inventory and not self.state["coal_from_miner"]:
+                self.player.inventory.remove("pickaxe")
+                self.player.inventory.append("coal")
+                self.state["coal_from_miner"] = True
+                print("The miner's face lights up.")
+                print("'Finally! I'll dig deep now.' He disappears into the mine.")
+                print("After a while, he returns with fresh coal dust on his clothes.")
+                print("He hands you a chunk of coal: 'Here's what you wanted.'")
+                return
+            print(npc.dialogue.get("default", npc.description))
+            return
+
+        if npc.id == "scholar":
+            if "gem" in self.player.inventory and not self.state["scholar_has_gem"]:
+                self.player.inventory.remove("gem")
+                self.state["scholar_has_gem"] = True
+                print("The scholar's eyes widen. 'The gem! At last!'")
+                print("He examines it carefully with a magnifying glass.")
+                print("'With this, I can complete my research. You've done well, adventurer.'")
+                print("He hands you the ancient book from his desk.")
+                if "book" in self.world.rooms[self.player.location].items:
+                    self.world.rooms[self.player.location].items.remove("book")
+                self.player.inventory.append("book")
                 return
             print(npc.dialogue.get("default", npc.description))
             return
