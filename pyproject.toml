@@ -4,10 +4,11 @@ version = "0.1.0"
 description = "A text-based open adventure game with NPCs, puzzles and save/load support."
 readme = "README.md"
 requires-python = ">=3.8"
-dependencies = []
+dependencies = ["Flask>=2.0"]
 
 [project.scripts]
 open-adventure = "src.cli:main"
+open-adventure-web = "src.web:main"
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]

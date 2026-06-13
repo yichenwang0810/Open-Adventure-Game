@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Open Adventure Game</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; background: #f8f8f8; color: #222; }
+      #output { white-space: pre-wrap; background: #111; color: #dcdcdc; padding: 16px; border-radius: 8px; min-height: 320px; margin-bottom: 16px; }
+      #command { width: 100%; padding: 12px; font-size: 1rem; }
+      button { padding: 10px 16px; font-size: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Open Adventure Game</h1>
+    <div id="output">{{ initial_output }}</div>
+    <input id="command" placeholder="Enter a command, e.g. look, go north, talk old woman" autofocus />
+    <button id="send">Send</button>
+    <script>
+      const outputEl = document.getElementById('output');
+      const commandEl = document.getElementById('command');
+      const buttonEl = document.getElementById('send');
+
+      async function sendCommand() {
+        const command = commandEl.value.trim();
+        if (!command) return;
+
+        const response = await fetch('/command', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ command }),
+        });
+        const data = await response.json();
+        outputEl.textContent += '\n> ' + command + '\n' + data.output;
+        commandEl.value = '';
+        commandEl.focus();
+        window.scrollTo(0, document.body.scrollHeight);
+      }
+
+      buttonEl.addEventListener('click', sendCommand);
+      commandEl.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          sendCommand();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -61,12 +61,20 @@ Bring your gem to the scholar in the tower to complete the adventure and receive
 
 ## Development
 
-Install dev dependencies and run tests:
+Install dependencies and run tests:
 
 ```bash
 python -m pip install -r requirements.txt
 pytest
 ```
+
+Start the web interface:
+
+```bash
+python -m src.web
+```
+
+Then visit `http://127.0.0.1:5000`.
 
 ## Project Structure
 
